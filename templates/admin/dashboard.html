@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="admin-top">
+  <h2>Admin Dashboard</h2>
+  <a class="btn-primary" href="/admin/add">Add Product</a>
+</div>
+<table class="admin-table">
+  <thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Image</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for p in products %}
+    <tr>
+      <td>{{ p.id }}</td>
+      <td>{{ p.name }}</td>
+      <td>{{ p.category }}</td>
+      <td>${{ '%.2f'|format(p.price) }}</td>
+      <td>{% if p.image %}<img src="/static/uploads/{{ p.image }}" class="thumb">{% endif %}</td>
+      <td>
+        <a href="/admin/edit/{{ p.id }}" class="btn-outline">Edit</a>
+        <form method="post" action="/admin/delete/{{ p.id }}" style="display:inline">
+          <button type="submit" class="btn-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

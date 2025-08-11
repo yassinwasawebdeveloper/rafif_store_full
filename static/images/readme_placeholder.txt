@@ -1,0 +1,1 @@
+Place images here. The ZIP includes a default.png and hero_bottle.png added programmatically.

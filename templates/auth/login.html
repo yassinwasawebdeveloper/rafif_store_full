@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-card">
+  <h2>Login</h2>
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <label>{{ form.email.label }}{{ form.email(class='input') }}</label>
+    <label>{{ form.password.label }}{{ form.password(class='input') }}</label>
+    <label class="inline">{{ form.remember() }} Remember me</label>
+    {{ form.submit(class='btn-primary') }}
+  </form>
+  <p>Don't have an account? <a href="/auth/register">Register</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Edit Product</h2>
+<form method="post" enctype="multipart/form-data">
+  {{ form.hidden_tag() }}
+  <label>{{ form.name.label }}{{ form.name(class='input') }}</label>
+  <label>{{ form.category.label }}{{ form.category(class='input') }}</label>
+  <label>{{ form.description.label }}{{ form.description(class='input') }}</label>
+  <label>{{ form.price.label }}{{ form.price(class='input') }}</label>
+  <label>Change Image <input type="file" name="image" accept="image/*"></label>
+  {{ form.submit(class='btn-primary') }}
+</form>
+{% endblock %}

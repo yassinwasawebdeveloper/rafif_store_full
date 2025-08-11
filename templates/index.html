@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <div class="hero-left">
+    <h1>Rafif Perfumes</h1>
+    <p class="subtitle">Curated luxury fragrances — timeless, elegant, unforgettable.</p>
+    <form method="get" class="search-form">
+      <input name="q" placeholder="Search perfumes..." value="{{ q }}">
+      <select name="category">
+        <option value="">All Categories</option>
+        {% for c in products|map(attribute='category')|list|unique %}
+          {% if c %}<option value="{{ c }}" {% if c==category %}selected{% endif %}>{{ c }}</option>{% endif %}
+        {% endfor %}
+      </select>
+      <button type="submit">Search</button>
+    </form>
+  </div>
+  <div class="hero-right">
+    <img src="/static/images/hero_bottle.png" alt="bottle">
+  </div>
+</section>
+
+<section class="product-grid">
+  {% for p in products %}
+  <article class="card">
+    <a href="/product/{{ p.id }}">
+      {% if p.image %}
+        <img src="/static/uploads/{{ p.image }}" alt="{{ p.name }}">
+      {% else %}
+        <img src="/static/images/default.png" alt="{{ p.name }}">
+      {% endif %}
+    </a>
+    <div class="card-body">
+      <h3>{{ p.name }}</h3>
+      <p class="cat">{{ p.category }}</p>
+      <p class="excerpt">{{ (p.description or '')[:100] }}{% if p.description and p.description|length > 100 %}...{% endif %}</p>
+      <div class="row">
+        <div class="price">${{ '%.2f'|format(p.price) }}</div>
+        <form action="/cart/add/{{ p.id }}" method="post">
+          <input type="hidden" name="qty" value="1">
+          <button class="btn-primary" type="submit">Add to cart</button>
+        </form>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}
